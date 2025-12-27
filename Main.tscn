@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://cl7yq7j4l8o1h"]
+
+[ext_resource type="Script" uid="uid://bihjqjbpsaui1" path="res://player.gd" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://e2au33q3hf13" path="res://main.gd" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://c8b3p88pbuuiy" path="res://Enemy.tscn" id="2_cm0pq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0du0"]
+size = Vector2(64, 64)
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_r0du0")
+enemy_scene = ExtResource("2_cm0pq")
+
+[node name="Game" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="Player" type="CharacterBody2D" parent="Game"]
+collision_mask = 3
+script = ExtResource("1_glv2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Player"]
+shape = SubResource("RectangleShape2D_r0du0")
+
+[node name="Shape" type="Polygon2D" parent="Game/Player"]
+polygon = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+uv = PackedVector2Array(0, 0, 64, 0, 64, -64, 0, -64)
+
+[node name="SpawnTimer" type="Timer" parent="Game"]
+wait_time = 0.7
+autostart = true

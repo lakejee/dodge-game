@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8b3p88pbuuiy"]
+
+[ext_resource type="Script" uid="uid://d2sjt4rpgpuvg" path="res://enemy.gd" id="1_tt7e2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tt7e2"]
+size = Vector2(32, 32)
+
+[node name="Enemy" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_tt7e2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tt7e2")
+
+[node name="Shape" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
+uv = PackedVector2Array(32, 0, 0, 0, 0, 32, 32, 32)
