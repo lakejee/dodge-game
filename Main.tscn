@@ -15,6 +15,9 @@ enemy_scene = ExtResource("2_cm0pq")
 [node name="Game" type="Node2D" parent="."]
 process_mode = 1
 
+[node name="Camera2D" type="Camera2D" parent="Game"]
+anchor_mode = 0
+
 [node name="Player" type="CharacterBody2D" parent="Game" groups=["player"]]
 collision_mask = 3
 script = ExtResource("1_glv2v")
